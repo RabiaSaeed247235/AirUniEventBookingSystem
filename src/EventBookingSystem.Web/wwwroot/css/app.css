@@ -132,3 +132,10 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     .ticket-top strong {
         color: var(--au-gold);
     }
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    padding: .85rem 1.25rem;
+    border-bottom: 1px solid var(--body-bg);
+    font-size: .92rem;
+}
