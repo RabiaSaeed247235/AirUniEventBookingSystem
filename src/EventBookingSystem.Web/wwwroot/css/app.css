@@ -116,3 +116,9 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     padding: .4rem .9rem;
     border-radius: 4px;
 }
+.ticket-preview {
+    background: #fdfdfd;
+    border: 2px dashed var(--border-line);
+    border-radius: 8px;
+    overflow: hidden;
+}
