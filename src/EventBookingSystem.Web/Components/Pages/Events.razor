@@ -30,3 +30,6 @@
 </div>
 <AlertBox Message="@message" Type="@messageType" />
 <div class="grid grid-3">
+    @foreach (var item in events)
+    {
+        <div class="event-card">
