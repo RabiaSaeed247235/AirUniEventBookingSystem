@@ -129,3 +129,6 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     display: flex;
     justify-content: space-between;
 }
+    .ticket-top strong {
+        color: var(--au-gold);
+    }
