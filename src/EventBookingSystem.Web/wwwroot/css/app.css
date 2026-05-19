@@ -122,3 +122,10 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     border-radius: 8px;
     overflow: hidden;
 }
+.ticket-top {
+    background: var(--au-blue-light);
+    color: white;
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+}
