@@ -56,3 +56,9 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     font-size: 1.25rem;
     letter-spacing: 0.02em;
 }
+.event-logo small {
+    color: var(--au-gold);
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
