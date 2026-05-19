@@ -10,3 +10,6 @@ v:root {
     --border-line: #cbd5e1;
     --smooth-shadow: 0 10px 30px rgba(13, 34, 64, 0.06);
 }
+* {
+    box-sizing: border-box;
+}
