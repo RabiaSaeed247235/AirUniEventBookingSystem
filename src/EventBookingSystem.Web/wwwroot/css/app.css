@@ -62,3 +62,7 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
+.event-nav {
+    display: flex;
+    gap: .5rem;
+}
