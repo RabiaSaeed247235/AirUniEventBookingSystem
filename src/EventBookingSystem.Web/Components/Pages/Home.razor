@@ -22,3 +22,6 @@ else
                 <span>Next Event</span>
                 <strong>@(events.FirstOrDefault()?.EventDate.ToString("dd MMM") ?? "Soon")</strong>
             </div>
+            <div class="ticket-body">
+                <h3>@(events.FirstOrDefault()?.Title ?? "Featured Event")</h3>
+                <p>@(events.FirstOrDefault()?.Venue?.Name ?? "Main Auditorium")</p>
