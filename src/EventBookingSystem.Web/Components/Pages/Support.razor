@@ -17,3 +17,8 @@
                 <InputText class="form-control" @bind-Value="ticket.Subject" placeholder="e.g., Seat Allocation Issue, Challan Correction..." />
                 <ValidationMessage For="@(() => ticket.Subject)" />
             </div>
+            <div>
+                <label class="form-label">Detailed Problem / Application Statement</label>
+                <InputText class="form-control" @bind-Value="ticket.Description" placeholder="Provide complete registration details or problem history..." />
+                <ValidationMessage For="@(() => ticket.Description)" />
+            </div>
