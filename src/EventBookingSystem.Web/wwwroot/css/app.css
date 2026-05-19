@@ -155,3 +155,6 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     display: flex;
     flex-direction: column !important;
 }
+    .stat-card.teal {
+        border-top-color: var(--au-maroon) !important;
+    }
