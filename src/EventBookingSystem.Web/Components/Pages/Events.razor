@@ -17,3 +17,9 @@
             <label class="form-label">Society / Department</label>
             <InputSelect class="form-select" @bind-Value="category">
                 <option>All Departments</option>
+                @foreach (var item in categories)
+                {
+                    <option>@item.Name</option>
+                }
+            </InputSelect>
+        </div>
