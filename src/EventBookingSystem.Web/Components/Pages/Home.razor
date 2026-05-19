@@ -96,3 +96,8 @@ else
         </div>
     </section>
 }
+@code {
+    private Attendee? attendee;
+    private DashboardSummary? summary;
+    private List<EventItem> events = new();
+    private List<Booking> bookings = new();
