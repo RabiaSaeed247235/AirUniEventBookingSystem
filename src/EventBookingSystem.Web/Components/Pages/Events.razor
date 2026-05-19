@@ -49,3 +49,33 @@
         </div>
     }
 </div>
+@code {
+    private List<EventItem> events = new();
+    private List<EventCategory> categories = new();
+    private string search = string.Empty;
+    private string category = "All Departments";
+    private int ticketCount = 1;
+    private string message = string.Empty;
+    private string messageType = "success";
+
+    protected override async Task OnInitializedAsync()
+    {
+        categories = await EventService.GetCategoriesAsync();
+        await LoadEventsAsync();
+    }
+
+    private async Task LoadEventsAsync()
+    {
+        string internalCategory = category == "All Departments" ? "All" : category;
+        events = await EventService.GetEventsAsync(search, internalCategory);
+    }
+
+    private async Task BookAsync(int eventId)
+    {
+        var email = SessionState.CurrentEmail;
+        await EventService.BookEventAsync(email, eventId, ticketCount);
+        message = "Campus slot registration created successfully. Check your challan.";
+        messageType = "success";
+        await LoadEventsAsync();
+    }
+}
