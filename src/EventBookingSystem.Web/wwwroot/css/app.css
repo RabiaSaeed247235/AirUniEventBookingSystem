@@ -145,3 +145,13 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     gap: 1.25rem;
     margin-bottom: 2.5rem;
 }
+.stat-card {
+    background: var(--paper) !important;
+    border-radius: 8px !important;
+    padding: 1.5rem !important;
+    box-shadow: var(--smooth-shadow) !important;
+    border: 1px solid var(--border-line) !important;
+    border-top: 4px solid var(--au-navy) !important;
+    display: flex;
+    flex-direction: column !important;
+}
