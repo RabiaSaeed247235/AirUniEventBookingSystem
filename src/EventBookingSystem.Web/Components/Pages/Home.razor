@@ -20,3 +20,5 @@ else
         <div class="ticket-preview">
             <div class="ticket-top">
                 <span>Next Event</span>
+                <strong>@(events.FirstOrDefault()?.EventDate.ToString("dd MMM") ?? "Soon")</strong>
+            </div>
