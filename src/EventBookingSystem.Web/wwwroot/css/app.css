@@ -101,3 +101,7 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     font-weight: 800;
     color: var(--au-navy) !important;
 }
+.hero-copy p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
