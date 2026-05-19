@@ -139,3 +139,9 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     border-bottom: 1px solid var(--body-bg);
     font-size: .92rem;
 }
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
