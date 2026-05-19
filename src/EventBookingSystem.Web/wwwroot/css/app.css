@@ -13,3 +13,10 @@ v:root {
 * {
     box-sizing: border-box;
 }
+html, body {
+    min-height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--text-dark);
+    background: var(--body-bg) !important;
+}
