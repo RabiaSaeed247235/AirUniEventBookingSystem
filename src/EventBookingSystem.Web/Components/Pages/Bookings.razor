@@ -29,3 +29,6 @@
                         <td>🎟️ @item.TicketCount Student Seat(s)</td>
                         <td>PKR @item.TotalAmount.ToString("N0")</td>
                         <td><span class="pill">@item.Status</span></td>
+                        <td>
+                            @if (item.Status != "Cancelled")
+                            {
