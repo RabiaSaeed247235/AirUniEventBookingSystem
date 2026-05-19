@@ -44,3 +44,8 @@
             </div>
             <div class="form-grid" style="grid-template-columns:1fr auto; gap: 0.5rem;">
                 <InputNumber class="form-control" @bind-Value="ticketCount" min="1" />
+                <button class="btn btn-primary" @onclick="() => BookAsync(item.Id)">Register Slot</button>
+            </div>
+        </div>
+    }
+</div>
