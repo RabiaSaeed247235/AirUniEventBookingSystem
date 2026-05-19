@@ -41,3 +41,13 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     border-bottom: 4px solid var(--au-gold) !important; 
     box-shadow: var(--smooth-shadow);
 }
+.event-logo .logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px; 
+    background: var(--au-gold);
+    color: var(--au-navy);
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
