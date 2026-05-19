@@ -101,3 +101,12 @@ else
     private DashboardSummary? summary;
     private List<EventItem> events = new();
     private List<Booking> bookings = new();
+    protected override async Task OnInitializedAsync()
+    {
+        var email = SessionState.CurrentEmail;
+        attendee = await EventService.GetAttendeeByEmailAsync(email);
+        summary = await EventService.GetSummaryAsync(email);
+        events = await EventService.GetEventsAsync();
+        bookings = await EventService.GetBookingsAsync(email);
+    }
+}
