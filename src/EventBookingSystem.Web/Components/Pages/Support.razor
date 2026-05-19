@@ -36,3 +36,10 @@
         </div>
     </div>
     <ul class="list">
+        @foreach (var item in tickets)
+        {
+            <li>
+                <div>
+                    <strong>❓ @item.Subject</strong>
+                    <div class="muted" style="margin-top: 0.25rem;">@item.Description</div>
+                </div>
