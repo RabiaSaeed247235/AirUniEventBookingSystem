@@ -9,3 +9,4 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IEventService, EventService>();
 builder.Services.AddScoped<EventSessionState>();
+var app = builder.Build();
