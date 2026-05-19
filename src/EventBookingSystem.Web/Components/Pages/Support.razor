@@ -9,3 +9,6 @@
             <p>Submit your departmental queries, society registration issues, or venue clearance requests directly to the administration desk.</p>
         </div>
     </div>
+    <EditForm Model="@ticket" OnValidSubmit="SubmitAsync">
+        <DataAnnotationsValidator />
+        <div class="form-grid">
