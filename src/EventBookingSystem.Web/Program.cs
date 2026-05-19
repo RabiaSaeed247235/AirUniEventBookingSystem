@@ -23,3 +23,6 @@ using (var scope = app.Services.CreateScope())
     await db.Database.EnsureCreatedAsync();
     await SeedData.InitializeAsync(db);
 }
+app.MapBlazorHub();
+app.MapFallbackToPage("/_Host");
+app.Run();
