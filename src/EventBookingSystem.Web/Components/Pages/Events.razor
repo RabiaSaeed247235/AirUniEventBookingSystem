@@ -33,3 +33,5 @@
     @foreach (var item in events)
     {
         <div class="event-card">
+            <span class="pill">@item.EventCategory?.Name</span>
+            <h3>@item.Title</h3>
