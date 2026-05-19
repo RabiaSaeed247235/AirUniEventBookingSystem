@@ -12,3 +12,8 @@
     <EditForm Model="@ticket" OnValidSubmit="SubmitAsync">
         <DataAnnotationsValidator />
         <div class="form-grid">
+            <div>
+                <label class="form-label">Query Category / Subject</label>
+                <InputText class="form-control" @bind-Value="ticket.Subject" placeholder="e.g., Seat Allocation Issue, Challan Correction..." />
+                <ValidationMessage For="@(() => ticket.Subject)" />
+            </div>
