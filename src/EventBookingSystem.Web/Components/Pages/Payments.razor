@@ -22,3 +22,19 @@
         }
     </ul>
 </div>
+@code {
+    private List<NotificationItem> notifications = new();
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        notifications = await EventService.GetNotificationsAsync();
+    }
+
+    private async Task MarkReadAsync(int id)
+    {
+        await EventService.MarkNotificationReadAsync(id);
+        await LoadAsync();
+    }
+}
