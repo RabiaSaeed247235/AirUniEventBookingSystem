@@ -6,3 +6,9 @@
 {
     <div class="card" id="au-dashboard-loading-node">Loading AU Events Dashboard...</div>
 }
+@code {
+    private Attendee? attendee;
+    private DashboardSummary? summary;
+    private List<EventItem> events = new();
+    private List<Booking> bookings = new();
+}
