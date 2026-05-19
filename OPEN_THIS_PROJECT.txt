@@ -1,0 +1,9 @@
+Open EventBookingSystem.slnx in Visual Studio.
+
+Run profile: EventBookingSystem.Web
+URL: http://localhost:5240
+
+Demo attendee emails:
+- ayaan@events.local
+- maham@events.local
+- danish@events.local

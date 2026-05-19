@@ -1,0 +1,65 @@
+@page "/bookings"
+@inject IEventService EventService
+@inject EventSessionState SessionState
+
+<div class="card">
+    <div class="card-title">
+        <div>
+            <h3>My Event Registrations</h3>
+            <p>Manage your registered student slots, passes, and departmental activity status.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Registered Campus Activity</th>
+                    <th>Event Schedule</th>
+                    <th>Allocated Slots</th>
+                    <th>Challan Dues</th>
+                    <th>Status</th>
+                    <th>Desk Control</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in bookings)
+                {
+                    <tr>
+                        <td><strong>@item.EventItem?.Title</strong></td>
+                        <td>📅 @item.EventItem?.EventDate.ToString("dd MMM yyyy")</td>
+                        <td>@item.TicketCount Student Seat(s)</td>
+                        <td>PKR @item.TotalAmount.ToString("N0")</td>
+                        <td><span class="pill">@item.Status</span></td>
+                        <td>
+                            @if (item.Status != "Cancelled")
+                            {
+                                <button class="btn btn-danger btn-sm" @onclick="() => CancelAsync(item.Id)">Withdraw Registration</button>
+                            }
+                            else
+                            {
+                                <small class="muted">Withdrawn</small>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private List<Booking> bookings = new();
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        bookings = await EventService.GetBookingsAsync(SessionState.CurrentEmail);
+    }
+
+    private async Task CancelAsync(int id)
+    {
+        await EventService.CancelBookingAsync(id);
+        await LoadAsync();
+    }
+}

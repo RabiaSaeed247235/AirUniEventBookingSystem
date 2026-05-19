@@ -1,0 +1,71 @@
+.container{width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}.d-flex{display:flex}.justify-content-between{justify-content:space-between}.align-items-center{align-items:center}.mb-0{margin-bottom:0}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:1rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:1rem}.w-100{width:100%}.text-muted{color:#6c757d}.form-label{display:block;margin-bottom:.5rem}.form-control,.form-select{display:block;width:100%;box-sizing:border-box}.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer}.btn-sm{font-size:.875rem}.table{width:100%;border-collapse:collapse}.table th,.table td{border-bottom:1px solid #dee2e6;text-align:left}.alert{padding:1rem;border-radius:.5rem}.alert-success{background:#dcfce7;color:#166534}.alert-warning{background:#fef3c7;color:#92400e}.alert-danger{background:#fee2e2;color:#991b1b}
+
+
+/* ===== COMPLETE UI REDESIGN ===== */
+
+body{
+    background:#fff8fc !important;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+    background:linear-gradient(180deg,#ffb6d9,#e5c7ff)!important;
+    min-height:100vh;
+    box-shadow:4px 0 15px rgba(0,0,0,0.08);
+}
+
+.top-row{
+    background:white!important;
+    border-bottom:1px solid #f4d7ea;
+}
+
+.nav-link{
+    color:#5f4567!important;
+    border-radius:14px;
+    margin:6px;
+    padding:12px!important;
+    font-weight:600;
+}
+
+.nav-link:hover{
+    background:#ffe3f0!important;
+    transform:scale(1.02);
+}
+
+.card,.dashboard-card,.stat-card{
+    border:none!important;
+    border-radius:22px!important;
+    background:white!important;
+    box-shadow:0 8px 20px rgba(255,182,193,.25)!important;
+    padding:18px!important;
+}
+
+.btn-primary{
+    background:#ff69b4!important;
+    border:none!important;
+    border-radius:14px!important;
+    padding:10px 20px!important;
+}
+
+.btn-success{
+    background:#c084fc!important;
+    border:none!important;
+    border-radius:14px!important;
+}
+
+table{
+    border-radius:18px!important;
+    overflow:hidden!important;
+    background:white!important;
+}
+
+h1,h2,h3,h4,h5{
+    color:#d14d8b!important;
+    font-weight:700!important;
+}
+
+input,select,textarea{
+    border-radius:12px!important;
+    border:1px solid #f0c3df!important;
+}
+

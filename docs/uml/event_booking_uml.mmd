@@ -1,0 +1,61 @@
+classDiagram
+    class BaseEntity {
+      int Id
+      DateTime CreatedAt
+    }
+    class Person {
+      string FirstName
+      string LastName
+      string Email
+      GetDisplayName()
+    }
+    class Attendee {
+      string MemberCode
+      string City
+      string Status
+      List~Booking~ Bookings
+    }
+    class EventCategory {
+      string Name
+      List~EventItem~ Events
+    }
+    class Venue {
+      string Name
+      string Address
+      int Capacity
+    }
+    class EventItem {
+      string Title
+      DateTime EventDate
+      decimal TicketPrice
+      int AvailableSeats
+    }
+    class Booking {
+      int TicketCount
+      decimal TotalAmount
+      string Status
+    }
+    class Payment {
+      decimal Amount
+      string Method
+      string Status
+    }
+    class SupportTicket {
+      string Subject
+      string Description
+      string Status
+    }
+    BaseEntity <|-- Person
+    Person <|-- Attendee
+    BaseEntity <|-- EventCategory
+    BaseEntity <|-- Venue
+    BaseEntity <|-- EventItem
+    BaseEntity <|-- Booking
+    BaseEntity <|-- Payment
+    BaseEntity <|-- SupportTicket
+    Attendee "1" o-- "*" Booking
+    EventCategory "1" o-- "*" EventItem
+    Venue "1" o-- "*" EventItem
+    EventItem "1" o-- "*" Booking
+    Booking "1" o-- "1" Payment
+    Attendee "1" o-- "*" SupportTicket

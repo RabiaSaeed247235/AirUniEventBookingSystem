@@ -1,0 +1,16 @@
+<div class="stat-card @AccentClass">
+    <div>
+        <span>@Title</span>
+        <strong>@Value</strong>
+        <small>@Description</small>
+    </div>
+    <div class="stat-icon">@Icon</div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Value { get; set; } = "0";
+    [Parameter] public string Description { get; set; } = string.Empty;
+    [Parameter] public string Icon { get; set; } = "•";
+    [Parameter] public string AccentClass { get; set; } = "blue";
+}

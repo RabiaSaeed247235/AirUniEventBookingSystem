@@ -1,0 +1,75 @@
+@page "/support"
+@inject IEventService EventService
+@inject EventSessionState SessionState
+
+<AlertBox Message="@message" Type="success" />
+
+<div class="card">
+    <div class="card-title">
+        <div>
+            <h3>Campus Help Desk & Queries</h3>
+            <p>Submit your departmental queries, society registration issues, or venue clearance requests directly to the administration desk.</p>
+        </div>
+    </div>
+
+    <EditForm Model="@ticket" OnValidSubmit="SubmitAsync">
+        <DataAnnotationsValidator />
+        <div class="form-grid">
+            <div>
+                <label class="form-label">Query Category / Subject</label>
+                <InputText class="form-control" @bind-Value="ticket.Subject" placeholder="e.g., Seat Allocation Issue, Challan Correction..." />
+                <ValidationMessage For="@(() => ticket.Subject)" />
+            </div>
+            <div>
+                <label class="form-label">Detailed Problem / Application Statement</label>
+                <InputText class="form-control" @bind-Value="ticket.Description" placeholder="Provide complete registration details or problem history..." />
+                <ValidationMessage For="@(() => ticket.Description)" />
+            </div>
+            <div style="align-self:end">
+                <button class="btn btn-primary w-100" type="submit">Launch Campus Query</button>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        <div>
+            <h3>Active Grievances & Desk History</h3>
+            <p>Track the clearance status of your academic support requests.</p>
+        </div>
+    </div>
+    <ul class="list">
+        @foreach (var item in tickets)
+        {
+            <li>
+                <div>
+                    <strong>❓ @item.Subject</strong>
+                    <div class="muted" style="margin-top: 0.25rem;">@item.Description</div>
+                </div>
+                <span class="pill" style="margin-top: 0.5rem;">Desk Status: @item.Status</span>
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    private SupportTicket ticket = new();
+    private List<SupportTicket> tickets = new();
+    private string message = string.Empty;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        tickets = await EventService.GetTicketsAsync(SessionState.CurrentEmail);
+    }
+
+    private async Task SubmitAsync()
+    {
+        await EventService.AddTicketAsync(SessionState.CurrentEmail, ticket);
+        ticket = new SupportTicket();
+        message = "Your campus desk query has been logged and sent to the society administrator.";
+        await LoadAsync();
+    }
+}

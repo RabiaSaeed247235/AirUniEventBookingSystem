@@ -1,0 +1,35 @@
+@page "/calendar"
+@inject IEventService EventService
+
+<div class="card">
+    <div class="card-title">
+        <div>
+            <h3>AU Academic & Gala Timeline</h3>
+            <p>Chronological schedule of upcoming air university student body elections, guest speaker sessions, and annual expos.</p>
+        </div>
+    </div>
+
+    <ul class="list">
+        @foreach (var item in events)
+        {
+            <li>
+                <div>
+                    <strong>📌 @item.Title</strong>
+                    <div class="muted">🏫 @item.Venue?.Name, AU Campus • @item.EventDate.ToString("hh:mm tt")</div>
+                </div>
+                <span class="pill" style="background: var(--au-gold) !important; color: var(--au-navy) !important; font-weight: 700;">
+                    📅 @item.EventDate.ToString("dd MMM yyyy")
+                </span>
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    private List<EventItem> events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await EventService.GetEventsAsync();
+    }
+}
