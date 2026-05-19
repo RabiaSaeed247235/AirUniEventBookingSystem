@@ -47,3 +47,16 @@
 </div>
 @code {
     private List<Booking> bookings = new();
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        bookings = await EventService.GetBookingsAsync(SessionState.CurrentEmail);
+    }
+
+    private async Task CancelAsync(int id)
+    {
+        await EventService.CancelBookingAsync(id);
+        await LoadAsync();
+    }
+}
