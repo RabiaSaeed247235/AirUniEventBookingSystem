@@ -26,3 +26,6 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     font-weight: 700;
     transition: all .2s ease;
 }
+    a:hover {
+        color: var(--au-navy) !important;
+    }
