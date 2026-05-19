@@ -35,3 +35,6 @@
         <div class="event-card">
             <span class="pill">@item.EventCategory?.Name</span>
             <h3>@item.Title</h3>
+            <div class="event-meta">📅 @item.EventDate.ToString("dd MMM yyyy, hh:mm tt")</div>
+            <div class="event-meta">📍 @item.Venue?.Name, @item.Venue?.City</div>
+            <p class="muted">@item.Description</p>
