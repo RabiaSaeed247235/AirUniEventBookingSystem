@@ -53,3 +53,16 @@ else
                 <a class="pill" href="/events">Browse all</a>
             </div>
             <div class="event-showcase-list">
+                @foreach (var item in events.Take(4))
+                {
+                    <a class="showcase-item" href="/events">
+                        <span class="date-box">@item.EventDate.ToString("dd")<small>@item.EventDate.ToString("MMM")</small></span>
+                        <span class="showcase-copy">
+                            <strong>@item.Title</strong>
+                            <small>@item.Venue?.Name • @item.EventDate.ToString("hh:mm tt")</small>
+                        </span>
+                        <span class="price">PKR @item.TicketPrice.ToString("N0")</span>
+                    </a>
+                }
+            </div>
+        </div>
