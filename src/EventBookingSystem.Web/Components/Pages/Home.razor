@@ -1,3 +1,7 @@
 @page "/"
 @inject IEventService EventService
 @inject EventSessionState SessionState
+@if (attendee is null || summary is null)
+{
+    <div class="card">Loading event dashboard...</div>
+}
