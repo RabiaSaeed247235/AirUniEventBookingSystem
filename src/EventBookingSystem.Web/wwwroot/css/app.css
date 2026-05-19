@@ -29,3 +29,15 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     a:hover {
         color: var(--au-navy) !important;
     }
+.event-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: var(--au-navy) !important;
+    border-bottom: 4px solid var(--au-gold) !important; 
+    box-shadow: var(--smooth-shadow);
+}
