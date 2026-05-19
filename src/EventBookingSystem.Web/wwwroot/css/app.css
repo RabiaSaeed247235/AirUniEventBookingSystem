@@ -158,3 +158,6 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     .stat-card.teal {
         border-top-color: var(--au-maroon) !important;
     }
+    .stat-card.violet {
+        border-top-color: var(--au-gold) !important;
+    }
