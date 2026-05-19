@@ -1,32 +1,3 @@
 @page "/"
 @inject IEventService EventService
 @inject EventSessionState SessionState
-
-@if (attendee is null || summary is null)
-{
-    <div class="card" id="au-dashboard-loading-node">Loading AU Events Dashboard...</div>
-    else
-    {
-        <section class="cinema-hero" data-viewport="au-main">
-            <div class="hero-copy">
-                <span class="eyebrow">AU Campus Desk</span>
-                <h1>Air University Events & Seminar Portal</h1>
-                <p>Access and register for upcoming university tech exhibitions, departmental workshops, sports gala, and official academic seminars instantly.</p>
-            </div>
-        </section>
-    }
-}
-@code {
-    private Attendee? attendee;
-    private DashboardSummary? summary;
-    private List<EventItem> events = new();
-    private List<Booking> bookings = new();
-    protected override async Task OnInitializedAsync()
-    {
-        var email = SessionState.CurrentEmail;
-        attendee = await EventService.GetAttendeeByEmailAsync(email);
-        summary = await EventService.GetSummaryAsync(email);
-        events = await EventService.GetEventsAsync();
-        bookings = await EventService.GetBookingsAsync(email);
-    }
-}
