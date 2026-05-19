@@ -32,3 +32,5 @@
                         <td>
                             @if (item.Status != "Cancelled")
                             {
+                                <button class="btn btn-danger btn-sm" @onclick="() => CancelAsync(item.Id)">Withdraw Registration</button>
+                            }
