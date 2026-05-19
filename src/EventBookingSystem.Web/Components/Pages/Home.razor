@@ -40,3 +40,4 @@ else
     <section class="stats-strip">
         <StatCard Title="Events" Value="@summary.TotalEvents.ToString()" Description="Open for booking" Icon="🎟️" AccentClass="gold" />
         <StatCard Title="Bookings" Value="@summary.MyBookings.ToString()" Description="Confirmed reservations" Icon="🪑" AccentClass="teal" />
+        <StatCard Title="Spent" Value="@($"PKR {summary.TotalSpent:N0}")" Description="Payment records" Icon="💼" AccentClass="violet" />
