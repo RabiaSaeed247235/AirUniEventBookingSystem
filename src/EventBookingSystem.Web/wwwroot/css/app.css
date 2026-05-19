@@ -95,3 +95,9 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     border: 1px solid var(--border-line);
     box-shadow: var(--smooth-shadow);
 }
+.hero-copy h1 {
+    font-size: 2.8rem;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--au-navy) !important;
+}
