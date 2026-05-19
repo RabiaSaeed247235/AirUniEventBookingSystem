@@ -78,3 +78,21 @@ else
             {
                 <p class="muted">No bookings yet. Start by browsing events.</p>
             }
+            else
+            {
+                <ul class="list">
+                    @foreach (var booking in bookings.Take(4))
+                    {
+                        <li>
+                            <div>
+                                <strong>@booking.EventItem?.Title</strong>
+                                <div class="muted">@booking.TicketCount ticket(s)</div>
+                            </div>
+                            <span class="pill">@booking.Status</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </section>
+}
