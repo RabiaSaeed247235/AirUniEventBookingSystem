@@ -42,3 +42,5 @@
                 <span class="price">Reg Fee: PKR @item.TicketPrice.ToString("N0")</span>
                 <span class="muted">⚠️ @item.AvailableSeats student slots available</span>
             </div>
+            <div class="form-grid" style="grid-template-columns:1fr auto; gap: 0.5rem;">
+                <InputNumber class="form-control" @bind-Value="ticketCount" min="1" />
