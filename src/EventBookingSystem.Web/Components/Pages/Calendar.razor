@@ -22,3 +22,11 @@
         }
     </ul>
 </div>
+@code {
+    private List<EventItem> events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await EventService.GetEventsAsync();
+    }
+}
