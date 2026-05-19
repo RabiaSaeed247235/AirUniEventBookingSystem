@@ -51,3 +51,8 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
     display: grid;
     place-items: center;
 }
+.event-logo strong {
+    color: #ffffff !important;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+}
