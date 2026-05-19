@@ -48,3 +48,23 @@
         }
     </ul>
 </div>
+@code {
+    private SupportTicket ticket = new();
+    private List<SupportTicket> tickets = new();
+    private string message = string.Empty;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        tickets = await EventService.GetTicketsAsync(SessionState.CurrentEmail);
+    }
+
+    private async Task SubmitAsync()
+    {
+        await EventService.AddTicketAsync(SessionState.CurrentEmail, ticket);
+        ticket = new SupportTicket();
+        message = "Your campus desk query has been logged and sent to the society administrator.";
+        await LoadAsync();
+    }
+}
