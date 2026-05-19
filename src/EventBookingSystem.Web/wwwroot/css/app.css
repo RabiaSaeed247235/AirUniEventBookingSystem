@@ -78,3 +78,8 @@ a, .card a, .recent-bookings a, .showcase-item a, .event-nav a {
             background: var(--au-maroon) !important;
             color: white !important;
         }
+.event-main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
